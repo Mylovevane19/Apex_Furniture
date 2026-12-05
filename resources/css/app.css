@@ -1,0 +1,206 @@
+@import '@fontsource/manrope/500.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
+@import '@fontsource/instrument-sans/400.css';
+@import '@fontsource/instrument-sans/500.css';
+@import '@fontsource/instrument-sans/600.css';
+@import '@fontsource/instrument-sans/700.css';
+@import '@fontsource/red-hat-mono/400.css';
+@import '@fontsource/red-hat-mono/500.css';
+@import '@fontsource/red-hat-mono/600.css';
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+@source '../../app/**/*.php';
+
+/* ---------------------------------------------------------------
+ | Apex Atelier design tokens (designs/apex_atelier_design_system.md)
+ * --------------------------------------------------------------- */
+@theme {
+    --color-success: #006C4E;
+    --color-on-success: #FFFFFF;
+    --color-success-container: #86F8CA;
+    --color-on-success-container: #002115;
+    --color-warning: #7B5800;
+    --color-on-warning: #FFFFFF;
+    --color-warning-container: #FFDEA6;
+    --color-on-warning-container: #271900;
+    --color-primary: #862D19;
+    --color-on-primary: #FFFFFF;
+    --color-primary-container: #A6442E;
+    --color-on-primary-container: #FFD7CE;
+    --color-secondary: #52643D;
+    --color-on-secondary: #FFFFFF;
+    --color-secondary-container: #D1E7B6;
+    --color-on-secondary-container: #566841;
+    --color-tertiary: #00545A;
+    --color-on-tertiary: #FFFFFF;
+    --color-tertiary-container: #006E76;
+    --color-on-tertiary-container: #9BEDF6;
+    --color-error: #BA1A1A;
+    --color-on-error: #FFFFFF;
+    --color-error-container: #FFDAD5;
+    --color-on-error-container: #930009;
+    --color-background: #FBF9F6;
+    --color-on-background: #1B1C1A;
+    --color-surface: #FBF9F6;
+    --color-surface-dim: #DBDAD7;
+    --color-surface-bright: #FBF9F6;
+    --color-surface-container-lowest: #FFFFFF;
+    --color-surface-container-low: #F5F3F0;
+    --color-surface-container: #EFEEEB;
+    --color-surface-container-high: #EAE8E5;
+    --color-surface-container-highest: #E4E2DF;
+    --color-on-surface: #1B1C1A;
+    --color-surface-variant: #FADCD5;
+    --color-on-surface-variant: #56423E;
+    --color-outline: #8A726C;
+    --color-outline-variant: #DDC0BA;
+    --color-inverse-surface: #30312F;
+    --color-inverse-on-surface: #F2F0ED;
+    --color-inverse-primary: #FFB4A3;
+
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Manrope', sans-serif;
+    --font-headline: 'Manrope', sans-serif;
+    --font-title: 'Instrument Sans', sans-serif;
+    --font-body: 'Instrument Sans', sans-serif;
+    --font-label: 'Instrument Sans', sans-serif;
+    --font-mono: 'Red Hat Mono', ui-monospace, monospace;
+
+    --text-display-lg: 40px;
+    --text-display-lg--line-height: 48px;
+    --text-display-lg--letter-spacing: -0.5px;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg-mobile: 28px;
+    --text-display-lg-mobile--line-height: 36px;
+    --text-display-lg-mobile--letter-spacing: -0.25px;
+    --text-display-lg-mobile--font-weight: 700;
+    --text-headline-lg: 34px;
+    --text-headline-lg--line-height: 42px;
+    --text-headline-lg--letter-spacing: -0.4px;
+    --text-headline-lg--font-weight: 700;
+    --text-headline-lg-mobile: 24px;
+    --text-headline-lg-mobile--line-height: 32px;
+    --text-headline-lg-mobile--letter-spacing: -0.2px;
+    --text-headline-lg-mobile--font-weight: 700;
+    --text-headline-md: 24px;
+    --text-headline-md--line-height: 32px;
+    --text-headline-md--letter-spacing: -0.2px;
+    --text-headline-md--font-weight: 600;
+    --text-headline-sm: 20px;
+    --text-headline-sm--line-height: 28px;
+    --text-headline-sm--letter-spacing: -0.1px;
+    --text-headline-sm--font-weight: 600;
+    --text-title-lg: 18px;
+    --text-title-lg--line-height: 24px;
+    --text-title-lg--font-weight: 600;
+    --text-title-md: 16px;
+    --text-title-md--line-height: 22px;
+    --text-title-md--font-weight: 600;
+    --text-body-lg: 16px;
+    --text-body-lg--line-height: 24px;
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 18px;
+    --text-body-sm--letter-spacing: 0.1px;
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--letter-spacing: 0.1px;
+    --text-label-lg--font-weight: 600;
+    --text-label-md: 12px;
+    --text-label-md--line-height: 16px;
+    --text-label-md--letter-spacing: 0.2px;
+    --text-label-md--font-weight: 600;
+    --text-label-sm: 11px;
+    --text-label-sm--line-height: 14px;
+    --text-label-sm--letter-spacing: 0.3px;
+    --text-label-sm--font-weight: 600;
+    --text-mono-md: 13px;
+    --text-mono-md--line-height: 18px;
+    --text-mono-md--font-weight: 500;
+
+    --radius-sm: 6px;
+    --radius-DEFAULT: 10px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+
+    --spacing-gutter-xs: 4px;
+    --spacing-gutter-sm: 8px;
+    --spacing-gutter-md: 16px;
+    --spacing-gutter-lg: 24px;
+    --spacing-gutter-xl: 32px;
+    --spacing-section: 32px;
+    --spacing-page-margin: 24px;
+
+    --shadow-warm: 0 4px 16px rgba(35, 25, 23, 0.06);
+}
+
+@utility duration-state-change {
+    transition-duration: 120ms;
+}
+@utility ease-state-change {
+    transition-timing-function: ease-out;
+}
+@utility duration-surface-enter {
+    transition-duration: 220ms;
+}
+
+@layer base {
+    html {
+        -webkit-font-smoothing: antialiased;
+    }
+    body {
+        @apply bg-surface text-on-surface font-body;
+    }
+    input[type='checkbox'],
+    input[type='radio'] {
+        accent-color: var(--color-primary);
+    }
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .field {
+        @apply w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors duration-state-change;
+    }
+    .field-label {
+        @apply font-label text-label-md text-on-surface;
+    }
+    .field-error {
+        @apply font-body text-body-sm text-error;
+    }
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed;
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change cursor-pointer;
+    }
+    .btn-ghost {
+        @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-primary font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change whitespace-nowrap cursor-pointer;
+    }
+    .btn-icon {
+        @apply inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer;
+    }
+    .card {
+        @apply bg-surface-container-lowest border border-outline-variant rounded-lg;
+    }
+    .chip {
+        @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-label text-label-md whitespace-nowrap;
+    }
+    .table-head th {
+        @apply px-4 py-3 text-left font-label text-label-md text-on-surface-variant whitespace-nowrap;
+    }
+    .table-body td {
+        @apply px-4 py-3.5 align-middle;
+    }
+}

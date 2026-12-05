@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Apex Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#86F8CA',
+        'on-success-container': '#002115',
+        'warning': '#7B5800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDEA6',
+        'on-warning-container': '#271900',
+        'primary': '#862D19',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A6442E',
+        'on-primary-container': '#FFD7CE',
+        'secondary': '#52643D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E7B6',
+        'on-secondary-container': '#566841',
+        'tertiary': '#00545A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#006E76',
+        'on-tertiary-container': '#9BEDF6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FBF9F6',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F6',
+        'surface-dim': '#DBDAD7',
+        'surface-bright': '#FBF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3F0',
+        'surface-container': '#EFEEEB',
+        'surface-container-high': '#EAE8E5',
+        'surface-container-highest': '#E4E2DF',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#FADCD5',
+        'on-surface-variant': '#56423E',
+        'outline': '#8A726C',
+        'outline-variant': '#DDC0BA',
+        'inverse-surface': '#30312F',
+        'inverse-on-surface': '#F2F0ED',
+        'inverse-primary': '#FFB4A3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-12" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Left Architectural Brand Panel -->
+    <aside class="lg:col-span-5 bg-primary text-on-primary p-8 lg:p-12 flex flex-col justify-between gap-10">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-primary-container text-on-primary flex items-center justify-center border border-on-primary-container">
+          <i class="fa-solid fa-couch text-title-md" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">Apex Atelier</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Commercial Interiors</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-6">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-primary text-balance">
+          Every custom piece, from CAD revision to installation, in one workspace.
+        </h2>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-primary-container max-w-md">
+          Sign in to inspect workshop bay schedules, approve shop drawings, or manage corporate milestone invoices.
+        </p>
+      </div>
+
+      <!-- Live Status Snapshot Card -->
+      <div class="bg-primary-container border border-on-primary-container rounded-lg p-5 flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-3">
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-primary-container">APX-2026-412</span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-lowest text-primary">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">In Production</span>
+          </span>
+        </div>
+        <div class="flex flex-col gap-0.5">
+          <span data-design-text-token="title-md" class="font-body text-title-md text-on-primary">12ft Walnut Boardroom Table</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-primary-container">Meridian Legal Group • Workshop Bay A</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-primary overflow-hidden">
+          <div class="h-full w-3/4 rounded-full bg-on-primary-container"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Auth Form Panel -->
+    <main class="lg:col-span-7 bg-surface flex items-center justify-center p-8 lg:p-12">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <a href="../landing-page/ApexAtelierLanding.html" class="inline-flex items-center gap-2 self-start font-label text-label-md text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+          <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+          <span data-design-text-token="label-md">Back to Apex Atelier</span>
+        </a>
+
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-1.5">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sign in to your workspace</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              Access your corporate client portal or internal operations console.
+            </p>
+          </div>
+
+          <!-- Account Type Switcher -->
+          <div role="tablist" aria-label="Workspace role" class="grid grid-cols-2 gap-2 p-1 rounded-md bg-surface-container-low border border-outline-variant">
+            <button type="button" role="tab" aria-selected="true" class="px-3 py-2 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Corporate Client</span>
+            </button>
+            <button type="button" role="tab" aria-selected="false" class="px-3 py-2 rounded-sm text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Atelier Staff</span>
+            </button>
+          </div>
+
+          <form class="flex flex-col gap-5" onsubmit="return false;">
+            <!-- Work Email -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Work email</span>
+              <input type="email" placeholder="elena@meridianlegal.com" autocomplete="email" class="w-full px-3.5 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- Password -->
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="login-password" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</label>
+                <a href="#reset-password" class="font-label text-label-md text-primary hover:text-primary-container">
+                  <span data-design-text-token="label-md">Forgot password?</span>
+                </a>
+              </div>
+              <div class="relative flex items-center">
+                <input id="login-password" type="password" placeholder="Enter your password" autocomplete="current-password" class="w-full pl-3.5 pr-10 py-2.5 rounded-md bg-surface-container-lowest border border-outline-variant text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-colors duration-state-change">
+                <button type="button" aria-label="Toggle password visibility" onclick="const p=document.getElementById(&#39;login-password&#39;); p.type=p.type===&#39;password&#39;?&#39;text&#39;:&#39;password&#39;;" class="absolute right-3 text-on-surface-variant hover:text-on-surface">
+                  <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Remember Session -->
+            <label class="flex items-center gap-2.5 cursor-pointer">
+              <input type="checkbox" checked class="w-4 h-4 rounded-sm border-outline-variant text-primary focus:ring-primary">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Keep me signed in on this workstation for 14 days</span>
+            </label>
+
+            <!-- Primary Submit -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Sign In to Portal</span>
+            </button>
+          </form>
+
+          <div class="pt-4 border-t border-outline-variant flex items-center justify-center gap-1.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">New corporate client?</span>
+            <a href="../auth-register/Register.html" class="font-label text-label-md text-primary hover:text-primary-container">
+              <span data-design-text-token="label-md">Register your organization</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client Order Portal — Apex Atelier</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#006C4E',
+        'on-success': '#FFFFFF',
+        'success-container': '#86F8CA',
+        'on-success-container': '#002115',
+        'warning': '#7B5800',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDEA6',
+        'on-warning-container': '#271900',
+        'primary': '#862D19',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A6442E',
+        'on-primary-container': '#FFD7CE',
+        'secondary': '#52643D',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D1E7B6',
+        'on-secondary-container': '#566841',
+        'tertiary': '#00545A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#006E76',
+        'on-tertiary-container': '#9BEDF6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD5',
+        'on-error-container': '#930009',
+        'background': '#FBF9F6',
+        'on-background': '#1B1C1A',
+        'surface': '#FBF9F6',
+        'surface-dim': '#DBDAD7',
+        'surface-bright': '#FBF9F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F3F0',
+        'surface-container': '#EFEEEB',
+        'surface-container-high': '#EAE8E5',
+        'surface-container-highest': '#E4E2DF',
+        'on-surface': '#1B1C1A',
+        'surface-variant': '#FADCD5',
+        'on-surface-variant': '#56423E',
+        'outline': '#8A726C',
+        'outline-variant': '#DDC0BA',
+        'inverse-surface': '#30312F',
+        'inverse-on-surface': '#F2F0ED',
+        'inverse-primary': '#FFB4A3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Manrope:wght@500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-surface text-on-surface font-body">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-surface" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile Top Header -->
+    <header class="px-4 py-4 border-b border-outline-variant bg-surface flex items-center justify-between gap-3 sticky top-0 z-10">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-couch" aria-hidden="true"></i>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Apex Atelier</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Client Portal</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-md" class="font-label text-label-md px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant text-on-surface">Meridian Legal</span>
+    </header>
+
+    <!-- Main Mobile Flow -->
+    <main class="p-4 flex flex-col gap-6 pb-8">
+      <!-- Welcome / Page Title -->
+      <section class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-on-surface">Your Custom Orders</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track workshop progress, download approved specs, and view payment receipts.</p>
+      </section>
+
+      <!-- Active Order Status Card -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <header class="flex items-start justify-between gap-3">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">APX-2026-412</span>
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">12ft Walnut Boardroom Table</h2>
+          </div>
+          <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center px-3 py-1 rounded-full bg-warning-container text-on-warning-container shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md">In Production</span>
+          </span>
+        </header>
+
+        <!-- 4-Step Progress Bar -->
+        <div class="flex flex-col gap-2">
+          <div class="grid grid-cols-4 gap-1.5">
+            <div class="h-2 rounded-full bg-secondary"></div>
+            <div class="h-2 rounded-full bg-primary"></div>
+            <div class="h-2 rounded-full bg-surface-container-high"></div>
+            <div class="h-2 rounded-full bg-surface-container-high"></div>
+          </div>
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Stage 2 of 4 • CNC &amp; Joinery</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface tabular-nums">Est. Dec 12</span>
+          </div>
+        </div>
+
+        <!-- Blueprint Preview -->
+        <div class="rounded-md overflow-hidden border border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCZl3Np8WnjtYw6yIQTj1NB1w-qFUwgCk1C4DmQnfCCNt7kcsiotPhLEVseGnWW_zoXT1KFgZTr2ei7rNi6doveEzyQRtCM9Il81imdTt7pDAf2LFVL8RBTzwQH2M94Wo9LELwB8VcLtUyeF7GSs9DbIfycCde3rSBJimeD4k5zVC-szTd9zGxt65UwMh6W6mwZMWdHW74iXgAYEdOOPz0vCmbobrd2x_6lteV137gnt05EP8IL34z3qeiviFQqAIJOqg" alt="Approved Rev 3 blueprint for 12ft walnut boardroom table" class="w-full aspect-[16/9] object-cover">
+        </div>
+
+        <footer class="pt-2 flex flex-col gap-2">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-primary text-on-primary hover:bg-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change">
+            <i class="fa-solid fa-download text-title-md" aria-hidden="true"></i>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Download Design Specs (Rev 3)</span>
+          </button>
+        </footer>
+      </article>
+
+      <!-- Invoice & Balance Summary -->
+      <section class="bg-surface-container-low border border-outline-variant rounded-lg p-5 flex flex-col gap-4">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Payment Summary</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Deposit Paid (50%)</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-secondary tabular-nums">$9,200</span>
+          </div>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Balance on Delivery</span>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface tabular-nums">$9,200</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Past Invoice History & Receipts -->
+      <section class="flex flex-col gap-3">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">Invoice &amp; Receipt History</h2>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-lg divide-y divide-outline-variant">
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-089</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Nov 18, 2026 • 50% Deposit</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$9,200</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Paid</span>
+              </span>
+            </div>
+          </div>
+
+          <div class="p-4 flex items-center justify-between gap-3">
+            <div class="flex flex-col gap-0.5">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">INV-2026-071</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">Oct 04, 2026 • Executive Credenza</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">$6,800</span>
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Paid</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
